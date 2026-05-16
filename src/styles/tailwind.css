@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-mono/400.css";
+
+:root {
+    --fx-font-sans: "Space Grotesk", "Segoe UI", sans-serif;
+    --fx-font-mono: "Space Mono", "SFMono-Regular", ui-monospace, monospace;
+    --fx-bg: #f7f6f3;
+    --fx-surface: rgba(255, 255, 255, 0.9);
+    --fx-surface-alt: rgba(245, 243, 240, 0.9);
+    --fx-accent: #1b1f2a;
+    --fx-accent-soft: #e5e3df;
+    --fx-text: #1b1f2a;
+    --fx-text-soft: #4f5665;
+    --fx-border: #e0ded9;
+    --fx-shadow: 0 16px 40px rgba(27, 31, 42, 0.12);
+    --fx-orb: radial-gradient(circle at 30% 30%, #f2f1ee, #b5b3ad);
+    --fx-wallpaper: linear-gradient(135deg, #f8f7f4, #efece7);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fx-font-sans);
+    background: var(--fx-bg);
+    color: var(--fx-text);
+}
+
+.fx-root {
+    min-height: 100%;
+    font-family: var(--fx-font-sans);
+    color: var(--fx-text);
+    background: var(--fx-bg);
+}
+
+.fx-wallpaper {
+    background-image: var(--fx-wallpaper);
+    background-size: cover;
+    background-position: center;
+}
+
+.fx-glass {
+    background: var(--fx-surface);
+    border: 1px solid var(--fx-border);
+    box-shadow: var(--fx-shadow);
+    backdrop-filter: blur(18px);
+}
