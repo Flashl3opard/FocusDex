@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import type { IconType } from "react-icons"
 import {
   FiBookmark,
@@ -65,6 +65,18 @@ const normalizeUrl = (url: string) => {
 const iconButtonClass =
   "flex h-10 w-10 items-center justify-center rounded-full border border-(--fx-border) bg-(--fx-surface-alt) text-(--fx-text) transition hover:scale-105 hover:text-(--fx-accent) disabled:cursor-not-allowed disabled:opacity-40"
 
+const clampPosition = (position: { x: number; y: number }) => {
+  if (typeof window === "undefined") return position
+
+  const maxX = Math.max(12, window.innerWidth - 72)
+  const maxY = Math.max(12, window.innerHeight - 72)
+
+  return {
+    x: Math.min(Math.max(position.x, 12), maxX),
+    y: Math.min(Math.max(position.y, 12), maxY)
+  }
+}
+
 export const OverlayShell = () => {
   const { isOpen, setOpen, position, setPosition } = useOverlayStore()
   const { tasks, addTask, toggleTask, deleteTask } = useTodoStore()
@@ -83,6 +95,13 @@ export const OverlayShell = () => {
     () => tasks.filter((task) => !task.completed).concat(tasks.filter((task) => task.completed)),
     [tasks]
   )
+
+  useEffect(() => {
+    const nextPosition = clampPosition(position)
+    if (nextPosition.x !== position.x || nextPosition.y !== position.y) {
+      setPosition(nextPosition)
+    }
+  }, [position, setPosition])
 
   const handleToggleLauncher = () => {
     const nextOpen = !isOpen
@@ -130,7 +149,7 @@ export const OverlayShell = () => {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-2147483647 text-(--fx-text)">
+    <div className="pointer-events-none fixed inset-0 z-[2147483647] text-(--fx-text)">
       <motion.div
         drag
         dragMomentum={false}
@@ -139,7 +158,7 @@ export const OverlayShell = () => {
         onDragEnd={(
           _event: MouseEvent | TouchEvent | PointerEvent,
           info: PanInfo
-        ) => setPosition({ x: info.point.x, y: info.point.y })}
+        ) => setPosition(clampPosition({ x: info.point.x, y: info.point.y }))}
       >
         <AnimatePresence>
           {isOpen
@@ -189,7 +208,7 @@ export const OverlayShell = () => {
               key={activePanel}
               {...panelMotion}
               transition={{ duration: 0.16 }}
-              className="absolute left-0 top-18 w-76 rounded-3xl border border-(--fx-border) bg-(--fx-surface) p-4 shadow-(--fx-shadow) backdrop-blur-xl"
+              className="absolute left-0 top-[72px] w-[304px] rounded-3xl border border-(--fx-border) bg-(--fx-surface) p-4 shadow-(--fx-shadow) backdrop-blur-xl"
             >
               {activePanel === "todo" ? (
                 <div className="space-y-3">
@@ -216,7 +235,7 @@ export const OverlayShell = () => {
                     </button>
                   </form>
 
-                  <div className="max-h-62 space-y-2 overflow-y-auto pr-1">
+                  <div className="max-h-[248px] space-y-2 overflow-y-auto pr-1">
                     {visibleTasks.slice(0, 8).map((task) => (
                       <div
                         key={task.id}
