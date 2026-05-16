@@ -1,6 +1,8 @@
 {
   "name": "focusdex",
+  "displayName": "FocusDex",
   "version": "0.1.0",
+  "description": "Floating productivity overlay with tasks, bookmarks, focus sessions, and themes.",
   "private": true,
   "scripts": {
     "dev": "plasmo dev",
@@ -39,5 +41,22 @@
   },
   "alias": {
     "node:module": "module"
+  },
+  "manifest": {
+    "permissions": [
+      "storage",
+      "tabs",
+      "notifications",
+      "activeTab",
+      "scripting",
+      "alarms"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "options_ui": {
+      "page": "./options.html",
+      "open_in_tab": true
+    }
   }
 }

@@ -32,6 +32,13 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+next-dev.log
+next-dev.err.log
+plasmo-dev.log
+plasmo-dev.err.log
+
+# local browser profile
+.browser-profile/
 
 # env files (can opt-in for committing if needed)
 .env*

@@ -22,7 +22,6 @@ export const useBookmarkStore = create<BookmarkState>()(
                     id: createId(),
                     createdAt: now,
                     updatedAt: now,
-                    tags: [],
                     ...bookmark
                 }
 
