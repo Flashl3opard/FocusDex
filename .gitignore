@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# Plasmo generated output and cache
+.plasmo/
+
 # production
 /build
 
