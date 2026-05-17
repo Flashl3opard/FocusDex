@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
 
-First, run the development server:
+https://github.com/user-attachments/assets/4d9eb137-4ce1-4a3b-a465-4fc5f0380ed5
+
+
+
+# DEV | FocusDex
+
+A modern productivity-focused browser extension built for developers, students, and productivity enthusiasts who want powerful workflow tools directly inside their browser.
+
+---
+
+## 🚀 Overview
+
+**FocusDex** is a floating productivity overlay and browser companion designed to improve focus, organization, and efficiency without disrupting your browsing experience.
+
+It combines essential productivity tools into one seamless extension, including:
+
+- Task management
+- Focus timers
+- Bookmark organization
+- Productivity dashboards
+- Theme customization
+- Developer workflow enhancements
+
+Built with modern web technologies and optimized for **Brave** and **Chrome** using **Manifest V3**.
+
+---
+
+## ✨ Features
+
+### 📌 Productivity Tools
+- Floating browser overlay
+- Daily task tracker
+- Pomodoro / focus session timer
+- Smart bookmark manager
+- Quick productivity shortcuts
+- Session tracking for deep work
+
+### 🎨 Customization
+- Multiple themes
+- Chrome storage sync
+- LocalForage offline persistence
+- Responsive popup UI
+- Full options dashboard
+
+### ⚙️ Extension Architecture
+- Manifest V3 compliant
+- Background service worker
+- Popup interface
+- Options page
+- Content scripts
+- Chrome storage integration
+
+---
+
+## 🛠️ Tech Stack
+
+- React / TypeScript
+- Tailwind CSS
+- Chrome Extension APIs
+- Manifest V3
+- LocalForage
+- Chrome Storage API
+
+---
+
+## 📂 Project Structure
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+focusdex/
+│
+├── src/
+│   ├── background/
+│   ├── content/
+│   ├── popup/
+│   ├── options/
+│   ├── components/
+│   ├── stores/
+│   └── themes/
+│
+├── public/
+├── build/
+│   └── chrome-mv3-dev/
+│
+├── manifest.ts
+├── package.json
+└── README.md
